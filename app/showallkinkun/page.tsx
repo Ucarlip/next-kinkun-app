@@ -57,14 +57,15 @@ export default function Page() {
   const handleDeleteClick = async (id: string, image_url: string) => {
     //ยืนยันการลบ
     Swal.fire({
-      title: "ยืนยันการลบ",    
+      title: "ยืนยันการลบ",
       text: "คุณต้องการลบข้อมูลนี้หรือไม่",
-      icon: "question",
-      confirmButtonText: "ยืนยัน",
+      icon: "warning",
       showCancelButton: true,
-      cancelButtonText: "ยกเลิก",
+      confirmButtonText: "ใช่ ลบ",
+      cancelButtonText: "ไม่",
+      reverseButtons: true,
     }).then(async (result) => {
-      if(result.isConfirmed){
+      if (result.isConfirmed) {
         //ลบข้อมูลใน database
         const { error: error1 } = await supabase
           .from("kinkun_tb")
@@ -166,8 +167,8 @@ export default function Page() {
             ))}
           </tbody>
         </table>
-        {/* ส่วนปุ่มกลับไปหน้า /showallkinkun */}
-        <Link href={'/showallkinkun'} className="mt-3 text-blue-500" >
+        {/* ส่วนปุ่มกลับไปหน้าแรก */}
+        <Link href={'/'} className="mt-3 text-blue-500 hover:underline" >
             ออกจากการใช้งาน
         </Link>
       </div>
